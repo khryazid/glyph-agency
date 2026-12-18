@@ -215,7 +215,7 @@ export function ScalePortalSection({ onPickCategory }: ScalePortalSectionProps) 
             aria-hidden="true"
             className="pointer-events-none mx-auto mb-8 grid w-full max-w-4xl grid-cols-2 gap-3 opacity-95 sm:grid-cols-3 lg:grid-cols-6"
           >
-            {PROJECTS.map((proj) => (
+            {PROJECTS.slice(0, 6).map((proj) => (
               <div
                 key={proj.id}
                 className="rounded-xl border border-zinc-200/80 bg-white p-2.5 text-left shadow-xs"

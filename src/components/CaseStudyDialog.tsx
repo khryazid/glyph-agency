@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Briefcase, CheckCircle2, X } from "lucide-react";
+import { Briefcase, CheckCircle2, ExternalLink, Sparkles, X } from "lucide-react";
 import type { HeroCategory, ProjectItem } from "@/data/portfolio";
 
 interface CaseStudyDialogProps {
@@ -111,7 +111,7 @@ export function CaseStudyDialog({
                 autoFocus
                 onClick={() => dialogRef.current?.close()}
                 aria-label="Cerrar detalle de la solución"
-                className="inline-flex size-9 items-center justify-center rounded-full bg-[#171717]/85 text-white backdrop-blur-sm transition-colors hover:bg-black"
+                className="inline-flex size-10 items-center justify-center rounded-full bg-[#171717]/85 text-white backdrop-blur-sm transition-colors hover:bg-black"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
@@ -197,22 +197,45 @@ export function CaseStudyDialog({
               </div>
             </div>
 
+            {project.demoUrl && project.demoHint ? (
+              <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 text-xs leading-relaxed text-emerald-900">
+                <Sparkles className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                <span>{project.demoHint}</span>
+              </div>
+            ) : null}
+
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200/80 pt-5">
               <span className="text-xs text-[#737373]">
-                Propuesta y demostración personalizada para tu empresa.
+                {project.demoUrl
+                  ? "Prueba esta aplicación en vivo o pide una versión adaptada."
+                  : "Propuesta y demostración personalizada para tu empresa."}
               </span>
 
-              <button
-                type="button"
-                onClick={() => {
-                  const brief = `Hola equipo de Glyph Agency, nos gustó la solución ${project.title} y queremos ver cómo adaptarla para nuestro negocio.`;
-                  dialogRef.current?.close();
-                  onRequestSimilar({ category: targetCategory, brief });
-                }}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#171717] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-black"
-              >
-                Quiero algo similar para mi negocio →
-              </button>
+              <div className="flex flex-wrap items-center gap-2.5">
+                {project.demoUrl ? (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
+                  >
+                    <span>Abrir demo interactiva</span>
+                    <ExternalLink className="size-3.5" aria-hidden="true" />
+                  </a>
+                ) : null}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    const brief = `Hola equipo de Glyph Agency, nos gustó la solución ${project.title} y queremos ver cómo adaptarla para nuestro negocio.`;
+                    dialogRef.current?.close();
+                    onRequestSimilar({ category: targetCategory, brief });
+                  }}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#171717] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-black"
+                >
+                  Quiero algo similar para mi negocio →
+                </button>
+              </div>
             </div>
           </div>
         </div>

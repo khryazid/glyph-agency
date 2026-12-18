@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Briefcase, Sparkles } from "lucide-react";
+import { ArrowRight, Briefcase, ExternalLink, Sparkles } from "lucide-react";
 import { PROJECTS, type ProjectItem, type ProjectTab } from "@/data/portfolio";
 import { SplitHeadline } from "./SplitHeadline";
 
@@ -36,8 +36,9 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
             className="text-[clamp(2rem,4.5vw,3.35rem)] font-semibold tracking-[-0.03em] leading-[1.02] text-[#18181b]"
           />
           <p className="mt-4 max-w-2xl text-base text-[#52525b]">
-            Sistemas de ventas e inventario, gestión clínica, webs corporativas,
-            Community Management y campañas en Meta Ads pensadas para negocios.
+            Sistemas operativos, inventarios con IA, portales mayoristas B2B,
+            webs corporativas y campañas en Meta Ads con demos abiertas para
+            explorar en vivo.
           </p>
 
           <div
@@ -61,7 +62,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                       ...({ container: "nearest" } as unknown as ScrollIntoViewOptions),
                     });
                   }}
-                  className={`relative flex-none whitespace-nowrap pb-3 text-sm font-medium transition-colors ${
+                  className={`relative inline-flex min-h-[44px] flex-none items-center whitespace-nowrap pb-2 text-sm font-medium transition-colors ${
                     isSelected
                       ? "text-[#18181b]"
                       : "text-[#737373] hover:text-[#18181b]"
@@ -79,7 +80,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
           className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3"
         >
           {filtered.map((project) => (
-            <article key={project.id} className="group flex flex-col">
+            <article key={project.id} className="group flex h-full flex-col">
               <button
                 type="button"
                 onClick={() => onSelectProject(project)}
@@ -151,13 +152,30 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                 </div>
               </button>
 
-              <div className="mt-4 px-1">
-                <h3 className="text-xl font-semibold tracking-tight text-[#18181b]">
-                  {project.title}
-                </h3>
-                <p className="mt-1 text-sm leading-relaxed text-[#52525b]">
-                  {project.tagline}
-                </p>
+              <div className="mt-4 flex flex-1 flex-col justify-between px-1">
+                <div>
+                  <h3 className="text-xl font-semibold tracking-tight text-[#18181b]">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-[#52525b]">
+                    {project.tagline}
+                  </p>
+                </div>
+
+                {project.demoUrl ? (
+                  <footer className="mt-3.5">
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.demoLabel || "Probar demo en vivo"} de ${project.title}`}
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#18181b] shadow-2xs transition-colors hover:border-zinc-300 hover:bg-[#f4f3ef]"
+                    >
+                      <span>{project.demoLabel || "Probar demo en vivo"}</span>
+                      <ExternalLink className="size-3.5 text-[#ff8400]" aria-hidden="true" />
+                    </a>
+                  </footer>
+                ) : null}
               </div>
             </article>
           ))}

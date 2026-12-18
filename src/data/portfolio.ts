@@ -1,5 +1,5 @@
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://glyph-agency.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.glyphagency.tech";
 
 export const AGENCY = {
   name: "Glyph Agency",
@@ -36,11 +36,11 @@ export const COFOUNDERS: CofounderProfile[] = [
     initials: "KA",
     role: "Cofundador · Desarrollo de Software, Webs y Automatización",
     specialty: "Sistemas de Gestión, Webs Comerciales y Automatización",
-    bio: "Dirige la creación de sistemas internos para ventas, inventario y cobranzas, páginas web rápidas orientadas a conversión y herramientas de automatización que ahorran horas operativas cada semana.",
+    bio: "Dirige la creación de aplicaciones internas para inventario, almacén, ventas multimoneda, portales B2B y automatizaciones con IA que reducen errores operativos y ahorran horas de trabajo diario.",
     highlights: [
-      "Sistemas POS e inventario que trabajan sin internet",
-      "Plataformas administrativas y gestión clínica",
-      "Páginas web comerciales y flujos automatizados",
+      "Sistemas de ventas, inventario y compras asistidas por IA",
+      "Plataformas mayoristas B2B con operación móvil y sin internet",
+      "Flujos entre áreas con compuertas de control y CRM con alertas",
     ],
     linkedinUrl: "https://www.linkedin.com/in/khyazid",
     accentBg: "#171717",
@@ -99,6 +99,9 @@ export interface ProjectItem {
   solution: string;
   gradient: string;
   accentColor: string;
+  demoUrl?: string;
+  demoLabel?: string;
+  demoHint?: string;
   features: string[];
   highlights: string[];
   mockupLines: { title: string; subtitle: string; stat: string }[];
@@ -123,6 +126,10 @@ export const PROJECTS: ProjectItem[] = [
     gradient:
       "linear-gradient(155deg, #ffa033 0%, #ff8400 35%, #ff8ee5 72%, #d559ff 100%)",
     accentColor: "#ff8400",
+    demoUrl: "https://b2b.glyphagency.tech",
+    demoLabel: "Probar demo B2B",
+    demoHint:
+      "Al abrir, pulsa abajo «Vista Interactiva» para recorrer sus 3 portales sin clave.",
     features: ["Trabajo sin internet", "Multimoneda USD / Bs", "Facturación rápida"],
     highlights: [
       "Toma de pedidos en calle sin depender de datos móviles",
@@ -205,97 +212,258 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: "glyphix-salud",
+    id: "glyph-auto",
     tab: "gestion",
-    category: "Gestión Clínica",
-    shortLabel: "Clínicas y Salud",
-    title: "Glyphix",
+    category: "Sistema a Medida",
+    shortLabel: "Operaciones y Despachos",
+    title: "Glyph Auto",
     tagline:
-      "Historias clínicas, citas y control de consultorio privados y en orden.",
+      "Coordinación multi-departamento con compuertas anti-error antes de cada entrega.",
     summary:
-      "Sistema pensado para consultorios y clínicas que necesitan organizar expedientes médicos, turnos y existencias de insumos sin depender de carpetas de papel.",
+      "Sistema operativo y administrativo diseñado para conectar Ventas, Gerencia, Caja, Preparación Técnica y Documentación en tiempo real mediante reglas estrictas por cargo.",
     problem:
-      "Buscar historias en papel retrasa las consultas y dificulta llevar seguimiento ordenado de pacientes, recetas e inventario clínico.",
+      "Las entregas se retrasaban o salían incompletas cuando administración, taller y despacho dependían de mensajes sueltos o planillas manuales.",
     solution:
-      "Centralizamos pacientes, agenda e insumos en una interfaz limpia y rápida con resguardo privado y búsqueda inmediata.",
+      "Implementamos 6 roles con vista adaptada, cotizador multimoneda en vivo y una Compuerta de Entrega de 3 Barreras que solo libera la salida cuando todo está aprobado en verde.",
     gradient:
-      "linear-gradient(160deg, #ff70e0 0%, #d559ff 50%, #9b4dff 100%)",
-    accentColor: "#d559ff",
-    features: ["Expediente Digital", "Agenda de Citas", "Privacidad Total"],
+      "linear-gradient(155deg, #60a5fa 0%, #4f46e5 52%, #9333ea 100%)",
+    accentColor: "#4f46e5",
+    demoUrl: "https://auto.glyphagency.tech",
+    demoLabel: "Probar demo en vivo",
+    demoHint:
+      "Acceso directo sin clave · Alterna entre 6 cargos desde «Ver como:» en la barra superior.",
+    features: ["6 Roles en Vivo", "Compuerta Anti-Error", "Cotizador Instantáneo"],
     highlights: [
-      "Historial de pacientes organizado cronológicamente",
-      "Control de citas diarias y seguimiento entre consultas",
-      "Inventario de insumos médicos con alertas por reposición",
-      "Información resguardada bajo control exclusivo de tu clínica",
+      "Permisos por cargo sin exponer costos internos al equipo de ventas",
+      "Cotizador de contado, financiamiento directo y bancario con exportación",
+      "Revisión técnica con checklist de 5 pasos bloqueante hasta completar 5/5",
+      "Historial inmutable de movimientos y acta de entrega lista para imprimir",
     ],
     mockupLines: [
       {
-        title: "Expediente por Paciente",
-        subtitle: "Consultas previas al alcance de un clic",
-        stat: "Ordenado",
+        title: "Compuerta de Entrega 3/3",
+        subtitle: "Pago, revisión y documentos en verde",
+        stat: "Cero errores",
       },
+      {
+        title: "Selector «Ver como:»",
+        subtitle: "Dirección, Gerencia, Ventas, Caja, Taller",
+        stat: "6 roles activos",
+      },
+      {
+        title: "Cotizador Multimoneda",
+        subtitle: "Resumen listo para WhatsApp o PDF",
+        stat: "Al instante",
+      },
+    ],
+    metrics: [
+      { label: "Control", value: "Compuerta 3 barreras" },
+      { label: "Roles", value: "6 áreas conectadas" },
+      { label: "Auditoría", value: "Historial inmutable" },
+    ],
+  },
+  {
+    id: "sistema-pos-pyme",
+    tab: "gestion",
+    category: "Punto de Venta & IA",
+    shortLabel: "Comercios y Repuestos",
+    title: "Sistema POS & Inventario IA",
+    tagline:
+      "Caja rápida, lectura de facturas de compra con IA y cierre diario transparente en USD y Bs.",
+    summary:
+      "Software comercial e inventario hecho para tiendas, repuestos y ferreterías que necesitan cobrar en múltiples métodos, cargar facturas de proveedores con IA y ver existencias reales.",
+    problem:
+      "Transcribir facturas largas a mano genera errores de costos y existencias, mientras la caja al cierre tarda horas en cuadrar entre dólares y bolívares.",
+    solution:
+      "Integramos caja ágil con pagos mixtos, Kardex auditable con alertas de reposición, lectura inteligente de facturas con IA y cierre diario por método de pago.",
+    gradient:
+      "linear-gradient(155deg, #ffd166 0%, #ff9b21 48%, #ff6b6b 100%)",
+    accentColor: "#ff9b21",
+    demoUrl: "https://pos.glyphagency.tech",
+    demoLabel: "Probar demo POS",
+    demoHint:
+      "Acceso directo sin clave · Incluye lectura de facturas con IA, Kardex y selector «Ver como:».",
+    features: ["Facturas con IA", "Pagos Mixtos", "Cierre Diario"],
+    highlights: [
+      "Lectura asistida por IA para extraer renglones y costos de facturas de compra",
+      "Cobro ágil con efectivo, punto de venta, pago móvil, Zelle o pesos COP",
+      "Alertas tempranas de inventario mínimo y agotado con Kardex auditable",
+      "Cierres diarios X / Z por usuario y método de pago listos para imprimir",
+    ],
+    mockupLines: [
+      {
+        title: "Compras Asistidas con IA",
+        subtitle: "Carga facturas de proveedor sin transcribir",
+        stat: "Lectura IA",
+      },
+      {
+        title: "Caja Rápida Multimoneda",
+        subtitle: "USD, Bolívares a tasa BCV y pesos COP",
+        stat: "Pagos mixtos",
+      },
+      {
+        title: "Stock y Cierre Diario",
+        subtitle: "Kardex en tiempo real y arqueo exacto",
+        stat: "Cero fugas",
+      },
+    ],
+    metrics: [
+      { label: "Recepción", value: "Lectura IA" },
+      { label: "Cierre", value: "En segundos" },
+      { label: "Ideal para", value: "Tiendas y PyMEs" },
+    ],
+  },
+  {
+    id: "glyph-crm",
+    tab: "gestion",
+    category: "Sistema a Medida",
+    shortLabel: "Seguimiento y Alertas",
+    title: "Glyph CRM",
+    tagline:
+      "Seguimiento de clientes por etapas, alertas automáticas +24h y propuestas en 1 clic.",
+    summary:
+      "Plataforma comercial para no perder consultas de WhatsApp ni correos: organiza cada prospecto por etapa, prioriza atrasos y genera cotizaciones digitales compartibles.",
+    problem:
+      "Las consultas que entran por web, redes o WhatsApp se enfrían cuando quedan perdidas en chats personales sin seguimiento ni alertas.",
+    solution:
+      "Centralizamos el embudo comercial con tablero visual en PC y móvil, alertas cuando un cliente responde o supera el tiempo límite, y envío directo de propuestas.",
+    gradient:
+      "linear-gradient(155deg, #34d399 0%, #10b981 50%, #059669 100%)",
+    accentColor: "#10b981",
+    demoUrl: "https://crm.glyphagency.tech",
+    demoLabel: "Probar demo CRM",
+    demoHint:
+      "Al abrir, pulsa el botón verde «Entrar a Demo Interactiva» para probarlo con datos de ejemplo.",
+    features: ["Alertas +24h", "WhatsApp + Correo", "Propuestas Web"],
+    highlights: [
+      "Cola prioritaria para responder primero a clientes pendientes o atrasados",
+      "Historial cronológico completo de WhatsApp, llamadas y correos por cliente",
+      "Remitente personalizado por cada asesor o correo general configurable",
+      "Propuestas comerciales digitales imprimibles listas para compartir",
+    ],
+    mockupLines: [
+      {
+        title: "Embudo Comercial Visual",
+        subtitle: "Nuevo → Contactado → Propuesta → Cerrado",
+        stat: "Cero fugas",
+      },
+      {
+        title: "Alertas por Atraso +24h",
+        subtitle: "Prioriza quién respondió o espera respuesta",
+        stat: "En tiempo real",
+      },
+      {
+        title: "Propuestas Compartibles",
+        subtitle: "Enlace web profesional e imprimible",
+        stat: "Cierre rápido",
+      },
+    ],
+    metrics: [
+      { label: "Seguimiento", value: "Alertas +24h" },
+      { label: "Canales", value: "WhatsApp y Correo" },
+      { label: "Cotizaciones", value: "Enlace web y PDF" },
+    ],
+  },
+  {
+    id: "glyphix-salud",
+    tab: "gestion",
+    category: "Gestión Clínica",
+    shortLabel: "Clínicas y Consultorios",
+    title: "Glyphix",
+    tagline:
+      "Agenda diaria de citas, pacientes y control financiero de consultorios en orden.",
+    summary:
+      "Sistema pensado para consultorios, clínicas y centros de servicio que necesitan organizar citas, atención diaria y control de ingresos sin depender de libretas.",
+    problem:
+      "Llevar citas en papel o chats genera solapamientos de horario y dificulta saber cuánto se cobró y qué pacientes requieren seguimiento.",
+    solution:
+      "Centralizamos agenda diaria, ficha de paciente, flujo de caja y recordatorios rápidos por WhatsApp en una interfaz clara y veloz.",
+    gradient:
+      "linear-gradient(160deg, #ff70e0 0%, #d559ff 50%, #9b4dff 100%)",
+    accentColor: "#d559ff",
+    demoUrl: "https://demos.glyphagency.tech/demos/citas?rubro=odontologia&cliente=Centro%20Clinico",
+    demoLabel: "Probar demo de citas",
+    demoHint:
+      "Demo interactiva en vivo de agenda diaria, recordatorios por WhatsApp y control de cobros.",
+    features: ["Agenda Diaria", "Control de Caja", "Recordatorios WA"],
+    highlights: [
+      "Agenda por especialista y horario sin choques ni citas duplicadas",
+      "Confirmación y recordatorio en 1 clic hacia el WhatsApp del paciente",
+      "Registro de abonos, saldo pendiente e ingresos diarios en USD y Bs",
+      "Historial ordenado por paciente adaptable a clínica o barbería",
+    ],
+    mockupLines: [
       {
         title: "Agenda y Recepción",
         subtitle: "Turnos diarios sin solapamientos",
         stat: "Flujo ágil",
       },
       {
-        title: "Control de Insumos",
-        subtitle: "Seguimiento claro de stock y salidas",
-        stat: "Sin quiebres",
+        title: "Confirmación por WhatsApp",
+        subtitle: "Reduce inasistencias en cada jornada",
+        stat: "1 clic",
+      },
+      {
+        title: "Flujo de Caja del Día",
+        subtitle: "Cobros por cita y método de pago",
+        stat: "Ordenado",
       },
     ],
     metrics: [
-      { label: "Enfoque", value: "Sector Salud" },
-      { label: "Acceso", value: "Búsqueda inmediata" },
-      { label: "Respaldo", value: "Privado y Seguro" },
+      { label: "Enfoque", value: "Citas y Salud" },
+      { label: "Confirmación", value: "Vía WhatsApp" },
+      { label: "Finanzas", value: "Caja al día" },
     ],
   },
   {
-    id: "sistema-pos-pyme",
+    id: "catalogo-tienda-digital",
     tab: "gestion",
-    category: "Punto de Venta",
-    shortLabel: "Comercios y Tiendas",
-    title: "Sistema POS & Inventario",
+    category: "Sistema a Medida",
+    shortLabel: "Tiendas y Pedidos Online",
+    title: "Catálogo & Tienda Digital",
     tagline:
-      "Caja rápida, control de stock exacto y cierre diario transparente en dólares y bolívares.",
+      "Vitrina online con precios en dólares y bolívares a tasa BCV y pedido listo para WhatsApp.",
     summary:
-      "Software de caja e inventario hecho para negocios comerciales que necesitan cobrar rápido, evitar pérdidas de mercancía y saber cuánto ganaron al final del día.",
+      "Catálogo autoadministrable conectado a WhatsApp para comercios y ferreterías que quieren mostrar su stock con precios actualizados automáticamente cada día.",
     problem:
-      "Las hojas de cálculo manuales generan errores de cobro, descuadres de caja al cierre y diferencias en la tasa cambiaria.",
+      "Actualizar precios en bolívares manualmente cada mañana y anotar pedidos incompletos por chat consume tiempo y genera errores al cobrar.",
     solution:
-      "Caja visual intuitiva que suma pagos mixtos, descuenta mercancía al instante y entrega reportes diarios listos para imprimir.",
+      "Con solo actualizar la tasa del día todo el catálogo recalcula en Bs automáticamente, y el cliente arma su carrito y envía el pedido ordenado a tu WhatsApp.",
     gradient:
-      "linear-gradient(155deg, #ffd166 0%, #ff9b21 48%, #ff6b6b 100%)",
-    accentColor: "#ff9b21",
-    features: ["Pagos Mixtos", "Caja sin Internet", "Cierre Diario PDF"],
+      "linear-gradient(155deg, #38bdf8 0%, #2563eb 55%, #1d4ed8 100%)",
+    accentColor: "#2563eb",
+    demoUrl: "https://demos.glyphagency.tech/demos/tienda",
+    demoLabel: "Probar demo tienda",
+    demoHint:
+      "Explora el catálogo interactivo con recálculo automático en Bs y armado de pedido para WhatsApp.",
+    features: ["Tasa BCV en Vivo", "Pedido WhatsApp", "Stock Actualizado"],
     highlights: [
-      "Cobra con efectivo, punto de venta, pago móvil o Zelle en una factura",
-      "Descuento inmediato de inventario con alerta de productos por agotarse",
-      "Cierre de caja en segundos con cálculo exacto de ganancias",
-      "Sigue facturando con normalidad incluso si falla el internet",
+      "Precios visibles en USD y bolívares calculados al instante según tasa del día",
+      "Carrito rápido en celular sin registros complejos para el comprador",
+      "Resumen estructurado del pedido listo para despachar en tienda o delivery",
+      "Panel simple para activar ofertas y controlar disponibilidad",
     ],
     mockupLines: [
       {
-        title: "Facturación Rápida en Caja",
-        subtitle: "Cobra en varios métodos de pago sin trabas",
-        stat: "Multimoneda",
+        title: "Catálogo con Tasa del Día",
+        subtitle: "Actualiza un valor y recalcula toda la tienda",
+        stat: "USD / Bs",
       },
       {
-        title: "Control de Mercancía",
-        subtitle: "Sabes qué queda y qué reponer hoy",
-        stat: "Stock real",
+        title: "Carrito Directo a WhatsApp",
+        subtitle: "El pedido llega con cantidades y total listo",
+        stat: "Sin fricción",
       },
       {
-        title: "Resumen para Gerencia",
-        subtitle: "Ventas, gastos y utilidades en PDF",
-        stat: "Cierre exacto",
+        title: "Gestión en Minutos",
+        subtitle: "Edita productos y stock desde el teléfono",
+        stat: "Autogestionable",
       },
     ],
     metrics: [
-      { label: "Disponibilidad", value: "Funciona offline" },
-      { label: "Cierre", value: "En segundos" },
-      { label: "Ideal para", value: "Tiendas y PyMEs" },
+      { label: "Precios", value: "Recálculo en vivo" },
+      { label: "Pedidos", value: "Directo a WhatsApp" },
+      { label: "Ideal para", value: "Tiendas y Repuestos" },
     ],
   },
   {
@@ -315,7 +483,7 @@ export const PROJECTS: ProjectItem[] = [
     gradient:
       "linear-gradient(155deg, #4b83ff 0%, #6d59ff 50%, #ff8ee5 100%)",
     accentColor: "#546dff",
-    features: ["Diseño Corporativo", "Adaptado a Móvil", "Captación de Leads"],
+    features: ["Diseño Corporativo", "Adaptado a Móvil", "Captación de Clientes"],
     highlights: [
       "Estructura clara que explica el valor del servicio desde el primer segundo",
       "Botones y formularios directos hacia cotización y WhatsApp comercial",

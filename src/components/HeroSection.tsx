@@ -307,7 +307,7 @@ export function HeroSection({ onStartProject, onSelectProject }: HeroSectionProp
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedCategory(pill)}
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors sm:px-3 sm:py-1.5 sm:text-xs ${
+                    className={`min-h-[36px] sm:min-h-[34px] rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors sm:px-3 sm:py-1.5 sm:text-xs ${
                       active
                         ? "bg-[#171717] text-white"
                         : "border border-zinc-200/80 bg-[#fafafa] text-[#52525b] hover:bg-zinc-100 hover:text-[#18181b]"
@@ -322,7 +322,7 @@ export function HeroSection({ onStartProject, onSelectProject }: HeroSectionProp
             <button
               type="submit"
               aria-label="Ir al formulario con mi idea"
-              className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#171717] text-white transition-transform hover:scale-105 hover:bg-black active:scale-95"
+              className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[#171717] text-white transition-transform hover:scale-105 hover:bg-black active:scale-95"
             >
               <ArrowUp className="size-4" aria-hidden="true" />
             </button>
@@ -338,7 +338,7 @@ export function HeroSection({ onStartProject, onSelectProject }: HeroSectionProp
             href="#proyectos"
             className="font-medium text-[#18181b] underline decoration-zinc-300 underline-offset-4 hover:decoration-[#18181b]"
           >
-            Explorar nuestras 6 soluciones
+            Explorar soluciones y demos en vivo
           </a>
           <span aria-hidden="true" className="hidden xl:inline">
             ·
@@ -365,10 +365,10 @@ export function HeroSection({ onStartProject, onSelectProject }: HeroSectionProp
         {/* Cinta deslizable en móvil y tablet sin barra visible */}
         <div className="mt-7 w-full max-w-[680px] xl:hidden">
           <p className="mb-1.5 text-[11px] font-medium text-[#737373]">
-            Desliza nuestras 6 soluciones →
+            Desliza nuestras soluciones y demos →
           </p>
           <div className="no-scrollbar flex snap-x snap-proximity gap-3 overflow-x-auto px-1 py-2 text-left">
-            {PROJECTS.slice(0, 6).map((project) => (
+            {PROJECTS.map((project) => (
               <button
                 key={project.id}
                 type="button"

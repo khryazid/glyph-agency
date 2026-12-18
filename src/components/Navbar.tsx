@@ -66,7 +66,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
-            className="inline-flex size-9 items-center justify-center rounded-full bg-[#f3f3f4] text-[#18181b] md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full bg-[#f3f3f4] text-[#18181b] md:hidden"
           >
             {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -80,7 +80,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-2 py-1.5 text-sm font-medium text-[#18181b] hover:bg-zinc-100"
+                  className="flex min-h-[44px] items-center rounded-lg px-2 py-2 text-sm font-medium text-[#18181b] hover:bg-zinc-100"
                 >
                   {item.label}
                 </a>

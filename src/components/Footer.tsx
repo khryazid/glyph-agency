@@ -46,11 +46,11 @@ export function Footer() {
               Soluciones
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-[#18181b]">
-              <li><a href="#proyectos" className="hover:underline">Redes Sociales & Meta Ads</a></li>
-              <li><a href="#proyectos" className="hover:underline">GlyphCore B2B (Distribuidoras)</a></li>
-              <li><a href="#proyectos" className="hover:underline">Glyphix (Clínicas y Salud)</a></li>
-              <li><a href="#proyectos" className="hover:underline">Sistema POS & Inventario</a></li>
-              <li><a href="#proyectos" className="hover:underline">AeroLex Global & Webs</a></li>
+              <li><a href="https://b2b.glyphagency.tech" target="_blank" rel="noopener noreferrer" className="hover:underline">GlyphCore B2B (Mayoristas)</a></li>
+              <li><a href="https://auto.glyphagency.tech" target="_blank" rel="noopener noreferrer" className="hover:underline">Glyph Auto (Multi-Área)</a></li>
+              <li><a href="https://pos.glyphagency.tech" target="_blank" rel="noopener noreferrer" className="hover:underline">POS &amp; Inventario IA</a></li>
+              <li><a href="https://crm.glyphagency.tech" target="_blank" rel="noopener noreferrer" className="hover:underline">Glyph CRM (Alertas +24h)</a></li>
+              <li><a href="#proyectos" className="hover:underline">Redes Sociales &amp; Meta Ads</a></li>
             </ul>
           </div>
 
